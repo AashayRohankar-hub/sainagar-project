@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { DatasetExplorer } from './components/DatasetExplorer';
 import { EstimatorForm, type FormValues } from './components/EstimatorForm';
 import { ResultCard } from './components/ResultCard';
 import { ScenicBackground } from './components/ScenicBackground';
@@ -6,6 +7,7 @@ import {
   MAX_AREA_SQFT,
   MIN_AREA_SQFT,
   trainPlotPriceModel,
+  type PlotRecord,
 } from './lib/plotModel';
 
 function validateAreaSqft(raw: string): { value: number | null; error: string | null } {
@@ -90,6 +92,22 @@ export default function App() {
     setHasSubmitted(false);
   };
 
+  const handleSelectPlot = (plot: PlotRecord) => {
+    setValues({
+      area_name: plot.area_name,
+      area_sqft_raw: String(plot.area_sqft),
+      facing: plot.facing,
+      corner_plot: plot.corner_plot,
+      wide_road_nearby: plot.wide_road_nearby,
+      shops_nearby: plot.shops_nearby,
+      water_supply: plot.water_supply,
+      electricity: plot.electricity,
+      drainage: plot.drainage,
+    });
+    setHasSubmitted(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Show validation error immediately as user types invalid/empty values or submits
   const visibleError =
     hasSubmitted || values.area_sqft_raw !== defaultValues.area_sqft_raw
@@ -100,13 +118,13 @@ export default function App() {
     <div className="relative min-h-screen w-full overflow-x-clip">
       <ScenicBackground />
 
-      <main className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12">
         {/* Clean editorial header */}
-        <header className="mb-7 sm:mb-9">
-          <h1 className="text-[clamp(1.75rem,3.6vw,2.6rem)] font-bold tracking-tight text-slate-900 leading-tight [text-wrap:balance] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]">
+        <header className="mb-6 sm:mb-8">
+          <h1 className="text-[clamp(1.6rem,3.6vw,2.6rem)] font-bold tracking-tight text-slate-900 leading-tight [text-wrap:balance] drop-shadow-[0_1px_0_rgba(255,255,255,0.65)]">
             Sai Nagar Plot Price Estimator
           </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-slate-800/90 tabular-nums drop-shadow-[0_1px_0_rgba(255,255,255,0.55)]">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] sm:text-[14px] text-slate-800/90 tabular-nums drop-shadow-[0_1px_0_rgba(255,255,255,0.55)]">
             <span>{model.rowCount} rows loaded</span>
             <span aria-hidden="true" className="text-slate-600/70">
               ·
@@ -119,10 +137,11 @@ export default function App() {
           </p>
         </header>
 
-        {/* Balanced desktop split, neat mobile stack */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 items-stretch">
+        {/* Responsive layout: stacks on mobile, balanced 2-col on tablet & laptop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.18fr_0.82fr] gap-5 sm:gap-6 items-stretch">
           <EstimatorForm
             areas={model.areas}
+            areaStats={model.areaStats}
             values={values}
             areaError={visibleError}
             onChange={handleFieldChange}
@@ -138,6 +157,14 @@ export default function App() {
             rSquared={model.rSquared}
           />
         </div>
+
+        {/* All 500 records explorer */}
+        <DatasetExplorer
+          rows={model.rows}
+          areas={model.areas}
+          areaStats={model.areaStats}
+          onSelectPlot={handleSelectPlot}
+        />
       </main>
     </div>
   );

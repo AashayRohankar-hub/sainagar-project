@@ -24,7 +24,7 @@ export function ResultCard({
   return (
     <section
       aria-live="polite"
-      className="flex flex-col justify-between rounded-2xl border border-emerald-200/25 bg-[#0f2e24]/88 p-6 sm:p-7 text-white shadow-[0_22px_50px_-18px_rgba(8,31,23,0.45)] backdrop-blur-md"
+      className="flex flex-col justify-between rounded-2xl border border-emerald-200/25 bg-[#0f2e24]/88 p-5 sm:p-6 lg:p-7 text-white shadow-[0_22px_50px_-18px_rgba(8,31,23,0.45)] backdrop-blur-md"
     >
       <div>
         <p className="text-[13px] font-medium text-emerald-200/90">
@@ -37,7 +37,7 @@ export function ResultCard({
               <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Invalid plot area</span>
             </div>
-            <p className="mt-2.5 text-2xl font-semibold tracking-tight text-white/95">
+            <p className="mt-2.5 text-xl sm:text-2xl font-semibold tracking-tight text-white/95">
               Enter a valid area to calculate
             </p>
             <p className="mt-2 text-sm text-emerald-100/80 leading-relaxed max-w-sm">
@@ -46,7 +46,7 @@ export function ResultCard({
           </div>
         ) : (
           <div className="mt-3">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
+            <h2 className="text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold tracking-tight text-white [text-wrap:balance]">
               {estimate.areaName}
             </h2>
             <p className="mt-1 text-sm text-emerald-100/75 tabular-nums">
@@ -54,21 +54,21 @@ export function ResultCard({
             </p>
 
             {/* Primary Per sq ft Range */}
-            <div className="mt-7 pt-5 border-t border-white/15">
+            <div className="mt-6 pt-5 border-t border-white/15">
               <p className="text-[13px] font-medium text-emerald-200/85">
                 Price per sq ft
               </p>
-              <p className="mt-1.5 font-mono text-2xl sm:text-[30px] font-semibold tracking-tight tabular-nums text-white leading-tight">
+              <p className="mt-1.5 font-mono text-[clamp(1.35rem,2.3vw,1.875rem)] font-semibold tracking-tight tabular-nums text-white leading-tight break-words">
                 {formatRupees(estimate.minPerSqft)} – {formatRupees(estimate.maxPerSqft)}
               </p>
             </div>
 
             {/* Primary Total Price Range in Lakh */}
-            <div className="mt-6 pt-5 border-t border-white/15">
+            <div className="mt-5 pt-5 border-t border-white/15">
               <p className="text-[13px] font-medium text-emerald-200/85">
                 Total price range
               </p>
-              <p className="mt-1.5 font-mono text-2xl sm:text-[30px] font-semibold tracking-tight tabular-nums text-amber-200 leading-tight">
+              <p className="mt-1.5 font-mono text-[clamp(1.25rem,2.2vw,1.8rem)] font-semibold tracking-tight tabular-nums text-amber-200 leading-tight break-words">
                 {formatLakh(estimate.minTotalLakh)} – {formatLakh(estimate.maxTotalLakh)}
               </p>
               <p className="mt-1.5 font-mono text-xs text-emerald-100/70 tabular-nums">

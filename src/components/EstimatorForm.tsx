@@ -4,6 +4,7 @@ import {
   MAX_AREA_SQFT,
   MIN_AREA_SQFT,
   YES_NO_OPTIONS,
+  type AreaStats,
   type FacingOption,
   type YesNo,
 } from '../lib/plotModel';
@@ -22,6 +23,7 @@ export interface FormValues {
 
 interface EstimatorFormProps {
   areas: string[];
+  areaStats: Record<string, AreaStats>;
   values: FormValues;
   areaError: string | null;
   onChange: <K extends keyof FormValues>(field: K, value: FormValues[K]) => void;
@@ -67,6 +69,7 @@ function SelectField({ id, label, value, options, onChange }: SelectFieldProps) 
 
 export function EstimatorForm({
   areas,
+  areaStats,
   values,
   areaError,
   onChange,
@@ -86,7 +89,7 @@ export function EstimatorForm({
         onSubmit();
       }}
       noValidate
-      className="flex flex-col justify-between rounded-2xl border border-white/75 bg-white/82 p-6 sm:p-7 shadow-[0_18px_45px_-20px_rgba(15,42,34,0.28)] backdrop-blur-md lg:aspect-square"
+      className="flex flex-col justify-between rounded-2xl border border-white/75 bg-white/84 p-5 sm:p-6 lg:p-7 shadow-[0_18px_45px_-20px_rgba(15,42,34,0.28)] backdrop-blur-md"
     >
       <div>
         <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-slate-200/80">
@@ -103,15 +106,34 @@ export function EstimatorForm({
           </button>
         </div>
 
-        {/* Clean 3x3 symmetric grid on desktop/tablet, 1-2 col stack on mobile */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-5">
-          <SelectField
-            id="area_name"
-            label="Area Name"
-            value={values.area_name}
-            options={areas}
-            onChange={(val) => onChange('area_name', val)}
-          />
+        {/* Responsive 3x3 grid on desktop, 2-col on tablet/large phone, 1-col on small mobile */}
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-4 sm:gap-y-5">
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="area_name"
+              className="text-[13px] font-medium text-slate-700 leading-tight"
+            >
+              Area Name
+            </label>
+            <div className="relative">
+              <select
+                id="area_name"
+                value={values.area_name}
+                onChange={(e) => onChange('area_name', e.target.value)}
+                className="w-full min-h-[44px] appearance-none rounded-xl border border-slate-300/80 bg-white/90 pl-3.5 pr-9 py-2.5 text-[14px] font-medium text-slate-900 transition-colors hover:border-emerald-700/50 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 cursor-pointer"
+              >
+                {areas.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt} ({areaStats[opt]?.count ?? 0})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
 
           <div className="flex flex-col gap-1.5">
             <label
