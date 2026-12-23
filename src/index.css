@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #dbeeff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Scenic landscape animations (compositor-only: transform & opacity) */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-18%, 0, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 0, 0);
+  }
+}
+
+@keyframes cloudDriftMedium {
+  0% {
+    transform: translate3d(-24%, 0, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 0, 0);
+  }
+}
+
+@keyframes cloudDriftFast {
+  0% {
+    transform: translate3d(-16%, 0, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 0, 0);
+  }
+}
+
+@keyframes sunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 0.85;
+  }
+}
+
+@keyframes sunRaysSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes treeSwayA {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes treeSwayB {
+  0%,
+  100% {
+    transform: rotate(1.4deg);
+  }
+  50% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+@keyframes birdGlide {
+  0% {
+    transform: translate3d(-8vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(52vw, -12px, 0);
+  }
+  100% {
+    transform: translate3d(112vw, 4px, 0);
+  }
+}
+
+@keyframes wingFlap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes windowGlow {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cloud-slow {
+  animation: cloudDriftSlow 78s linear infinite;
+  will-change: transform;
+}
+
+.cloud-slow-offset {
+  animation: cloudDriftSlow 96s linear infinite;
+  animation-delay: -42s;
+  will-change: transform;
+}
+
+.cloud-medium {
+  animation: cloudDriftMedium 56s linear infinite;
+  animation-delay: -18s;
+  will-change: transform;
+}
+
+.cloud-fast {
+  animation: cloudDriftFast 44s linear infinite;
+  animation-delay: -28s;
+  will-change: transform;
+}
+
+.sun-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunPulse 7s ease-in-out infinite;
+}
+
+.sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunRaysSpin 85s linear infinite;
+}
+
+.tree-sway-a {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: treeSwayA 6.5s ease-in-out infinite;
+}
+
+.tree-sway-b {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: treeSwayB 7.8s ease-in-out infinite;
+}
+
+.bird-glide-1 {
+  animation: birdGlide 34s linear infinite;
+  animation-delay: -6s;
+  will-change: transform;
+}
+
+.bird-glide-2 {
+  animation: birdGlide 41s linear infinite;
+  animation-delay: -22s;
+  will-change: transform;
+}
+
+.bird-wing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wingFlap 0.9s ease-in-out infinite;
+}
+
+.window-warm {
+  animation: windowGlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-slow,
+  .cloud-slow-offset,
+  .cloud-medium,
+  .cloud-fast,
+  .sun-halo,
+  .sun-rays,
+  .tree-sway-a,
+  .tree-sway-b,
+  .bird-glide-1,
+  .bird-glide-2,
+  .bird-wing,
+  .window-warm {
+    animation: none !important;
+  }
+}
+
+/* Remove number input spinner arrows for cleaner styling */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}

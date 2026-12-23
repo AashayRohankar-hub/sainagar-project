@@ -1,0 +1,6 @@
+{
+  "name": "Sai Nagar Plot Price Estimator",
+  "description": "Estimate residential plot prices in Sai Nagar using a linear regression model trained directly on 500 sample plot records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
